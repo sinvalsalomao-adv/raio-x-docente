@@ -288,6 +288,7 @@
           <button class="btn block" type="submit">Quero participar ↗</button>
           <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
           <p class="form-note">Ao continuar, você será direcionado ao grupo oficial do evento no WhatsApp.</p>
+          <p class="form-note">Ao se inscrever, você concorda em receber comunicações sobre o evento.</p>
         </form>
       </aside>
     </div>
@@ -370,7 +371,7 @@
     // Link do grupo oficial de WhatsApp (convite).
     whatsappGroup: "https://chat.whatsapp.com/HOO63HEjQ6g1PKExEDsqdP",
     // Opcional: endereço que recebe os dados do formulário (Make, Zapier, n8n, planilha...). Deixe "" se não usar.
-    webhook: ""
+    webhook: "https://script.google.com/macros/s/AKfycbxfpDpUqLtTDdfHXfZbkQQS0ni_pSvKRq215Q6hO2xXohFMPu2JGU2o_apa5mEUBfTHlA/exec"
   };
 
   /* ====== formulário ====== */
@@ -408,11 +409,13 @@
 
     if (CONFIG.webhook){
       try{
-        await fetch(CONFIG.webhook, {
+        const envio = fetch(CONFIG.webhook, {
           method: "POST", mode: "no-cors", keepalive: true,
-          headers: {"Content-Type": "application/json"},
+          headers: {"Content-Type": "text/plain;charset=utf-8"},
           body: JSON.stringify({ nome, email, whatsapp: zap, origem: "lp-raio-x-docente", data: new Date().toISOString() })
         });
+        // não segura a pessoa na página: com keepalive o envio termina mesmo depois de sair
+        await Promise.race([envio, new Promise(r => setTimeout(r, 2500))]);
       }catch(_){ /* segue para o grupo mesmo se o envio falhar */ }
     }
 
