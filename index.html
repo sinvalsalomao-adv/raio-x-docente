@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raio-X Docente | Evento gratuito com Dr. Salomão</title>
+<meta name="description" content="Professor com dois vínculos? Em 1 hora, o Dr. Salomão explica como funciona o limite de contribuição ao INSS e como identificar se seus descontos podem ter ultrapassado o teto. Evento gratuito.">
+<meta property="og:title" content="Raio-X Docente | Evento gratuito">
+<meta property="og:description" content="Entenda o limite de contribuição ao INSS de quem trabalha em duas escolas. Evento gratuito com o Dr. Salomão.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo-raio-x-docente.png">
+<meta name="theme-color" content="#071b3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#071b3d;
+    --navy-2:#0c2552;
+    --navy-3:#12306a;
+    --blue:#2a86e0;
+    --gold:#c7a06b;
+    --gold-soft:rgba(199,160,107,.38);
+    --brown:#7a4f33;
+    --cream:#f7f1e8;
+    --sand:#eadfce;
+    --ink:#2b211c;
+    --green:#18c878;
+    --green-ink:#062b1a;
+    --white:#fff;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --wrap:1200px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:24px}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+
+  /* ---------- tipografia comum ---------- */
+  .kicker{
+    display:flex;align-items:center;gap:14px;
+    font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  }
+  .kicker::before{content:"";width:34px;height:1px;background:currentColor;flex:none}
+  .kicker.center{justify-content:center}
+  .kicker.center::after{content:"";width:34px;height:1px;background:currentColor;flex:none}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+  em{font-style:italic}
+
+  /* ---------- botões ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font:800 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+    background:var(--green);color:var(--green-ink);border:0;cursor:pointer;
+    padding:20px 34px;border-radius:999px;
+    box-shadow:0 14px 34px -12px rgba(24,200,120,.65);
+    transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 18px 38px -12px rgba(24,200,120,.8)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .btn.block{width:100%;border-radius:12px}
+  .btn-ghost{
+    font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;
+    color:var(--green);border:1px solid rgba(24,200,120,.55);padding:14px 22px;border-radius:999px;
+    transition:background .2s ease,color .2s ease;
+  }
+  .btn-ghost:hover{background:var(--green);color:var(--green-ink)}
+
+  /* ---------- topo ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(60% 55% at 78% 22%,rgba(42,134,224,.28),transparent 70%),
+      radial-gradient(40% 40% at 70% 18%,rgba(199,160,107,.16),transparent 70%),
+      linear-gradient(180deg,#071b3d 0%,#061636 100%);
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;border:1px solid rgba(199,160,107,.16);pointer-events:none;
+  }
+  .hero::before{width:760px;height:760px;right:-120px;top:-60px}
+  .hero::after{width:560px;height:560px;right:-20px;top:40px;border-color:rgba(255,255,255,.07)}
+  .topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0 0}
+  .topbar .logo{width:176px;height:auto}
+  .topbar nav{display:flex;align-items:center;gap:34px}
+  .topbar nav a:not(.btn-ghost){
+    font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.75);
+  }
+  .topbar nav a:not(.btn-ghost):hover{color:#fff}
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:72px;align-items:center;
+    padding:48px 0 96px;
+  }
+  .hero h1{
+    font-size:clamp(40px,5.1vw,70px);line-height:1.04;letter-spacing:-.045em;margin:26px 0 30px;
+  }
+  .hero h1 em{color:var(--gold)}
+  .hero .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#fff;max-width:560px;margin:0 0 18px;font-weight:500}
+  .hero .copy{font-size:16px;color:rgba(255,255,255,.76);max-width:560px;margin:0 0 14px}
+  .hero .tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .chip{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.85);
+    border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 16px;
+  }
+  .chip svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- formulário ---------- */
+  .form-card{
+    position:relative;
+    background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:34px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.55);
+  }
+  .badge{
+    display:inline-block;background:var(--green);color:var(--green-ink);
+    font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:7px 14px;border-radius:999px;
+  }
+  .form-card h2{font-size:32px;line-height:1.15;margin:18px 0 10px;letter-spacing:-.01em}
+  .form-card .sub{font-size:14px;color:rgba(255,255,255,.72);margin:0 0 22px}
+  .field{display:block;margin-bottom:12px}
+  .field input{
+    width:100%;font:400 16px var(--sans);color:#fff;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:17px 18px;
+    transition:border-color .2s,background .2s,box-shadow .2s;
+  }
+  .field input::placeholder{color:rgba(255,255,255,.55)}
+  .field input:focus{outline:none;border-color:var(--green);background:rgba(255,255,255,.13);box-shadow:0 0 0 3px rgba(24,200,120,.22)}
+  .field input[aria-invalid="true"]{border-color:#ff7a7a}
+  .form-note{font-size:12px;color:rgba(255,255,255,.6);text-align:center;margin:14px 0 0}
+  .form-msg{font-size:13px;margin:12px 0 0;text-align:center;color:#ffb4b4;min-height:0}
+  .form-msg.ok{color:#9af0c6}
+
+  /* ---------- sobre o evento ---------- */
+  .section{padding:112px 0}
+  .about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+  .about-card{
+    background:linear-gradient(155deg,var(--navy-2),var(--navy));color:#fff;
+    border-radius:32px;padding:48px 44px;box-shadow:0 36px 70px -34px rgba(7,27,61,.7);
+    position:relative;overflow:hidden;
+  }
+  .about-card::after{
+    content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-120px;bottom:-140px;
+    background:radial-gradient(circle,rgba(42,134,224,.35),transparent 70%);
+  }
+  .about-card img{width:min(260px,70%);height:auto;margin:0 0 30px}
+  .about-card .rule{display:block;width:44px;height:1px;background:var(--gold);margin:0 0 22px}
+  .about-card p{font-size:18px;line-height:1.6;color:rgba(255,255,255,.88);margin:0;position:relative;z-index:1}
+  .about h2{font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.035em;color:var(--navy);margin:22px 0 26px}
+  .about h2 em{color:var(--brown)}
+  .about .text{font-size:17px;color:#7a5a45;margin:0;max-width:600px}
+  .about .text strong{color:var(--navy);font-weight:700}
+  .points{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .points li{list-style:none;border-top:1px solid var(--gold-soft);padding-top:16px}
+  .points{padding:0;margin-bottom:0}
+  .points b{display:block;font:500 22px var(--serif);color:var(--brown);margin-bottom:4px}
+  .points span{font-size:14px;font-weight:700;color:var(--navy)}
+
+  /* ---------- convite ---------- */
+  .invite{background:var(--sand);text-align:center;padding:104px 0}
+  .invite h2{
+    font-size:clamp(34px,4.4vw,60px);line-height:1.1;letter-spacing:-.035em;color:var(--navy);
+    max-width:900px;margin:24px auto 22px;
+  }
+  .invite h2 em{color:var(--brown)}
+  .invite p{font-size:18px;color:#7a5a45;max-width:600px;margin:0 auto 38px}
+
+  /* ---------- quem conduz ---------- */
+  .who-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:80px;align-items:center}
+  .portrait{position:relative}
+  .portrait::before{
+    content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold-soft);border-radius:36px;
+  }
+  .portrait img{
+    position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;
+    border-radius:36px;box-shadow:0 30px 60px -30px rgba(7,27,61,.55);
+  }
+  .who h2{font-size:clamp(38px,4.6vw,62px);line-height:1.05;letter-spacing:-.035em;color:var(--navy);margin:22px 0 26px}
+  .who h2 em{color:var(--brown)}
+  .who p{font-size:16.5px;color:#7a5a45;margin:0 0 18px;max-width:640px}
+  .who p strong{color:var(--navy)}
+
+  /* ---------- fechamento ---------- */
+  .final{
+    position:relative;overflow:hidden;color:#fff;text-align:center;padding:104px 0 88px;
+    background:
+      radial-gradient(50% 70% at 50% 0%,rgba(42,134,224,.28),transparent 70%),
+      linear-gradient(180deg,#071b3d,#061636);
+  }
+  .final h2{font-size:clamp(32px,4.2vw,56px);line-height:1.1;letter-spacing:-.035em;max-width:860px;margin:24px auto 18px}
+  .final h2 em{color:var(--gold)}
+  .final p.go{font-size:18px;color:rgba(255,255,255,.8);margin:0 0 36px}
+  .disclaimer{
+    max-width:700px;margin:48px auto 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);
+    font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.58);
+  }
+
+  /* ---------- rodapé ---------- */
+  footer{background:#051430;color:rgba(255,255,255,.7);padding:34px 0}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot img{width:120px;height:auto}
+  .foot p{margin:0;font-size:12px;letter-spacing:.02em}
+  .totop{
+    width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;text-decoration:none;color:#fff;
+  }
+  .totop:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- entrada suave ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn{transition:none}
+  }
+
+  /* ---------- responsivo ---------- */
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr;gap:48px;padding:36px 0 72px}
+    .hero::before{right:-340px}
+    .about-grid,.who-grid{grid-template-columns:1fr;gap:52px}
+    .portrait{max-width:440px}
+    .section{padding:84px 0}
+  }
+  @media (max-width:640px){
+    .wrap{width:min(var(--wrap),100% - 32px)}
+    .topbar{padding-top:20px}
+    .topbar .logo{width:132px}
+    .topbar nav a:not(.btn-ghost){display:none}
+    .btn-ghost{padding:12px 16px;font-size:10px}
+    .hero h1{margin:20px 0 22px}
+    .form-card{padding:26px 20px;border-radius:22px}
+    .form-card h2{font-size:27px}
+    .about-card{padding:34px 26px;border-radius:24px}
+    .points{grid-template-columns:1fr;gap:16px}
+    .points li{display:flex;align-items:baseline;gap:16px}
+    .points b{margin:0}
+    .invite,.final{padding:76px 0}
+    .btn{padding:19px 26px;font-size:13px;width:100%}
+    .portrait::before{inset:12px -10px -12px 10px;border-radius:28px}
+    .portrait img{border-radius:28px}
+    .foot{justify-content:center;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. TOPO + 2. FORMULÁRIO ============ -->
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="topbar">
+      <a href="#inicio" aria-label="Raio-X Docente"><img class="logo" src="assets/logo-raio-x-docente.png" alt="Raio-X Docente" width="176" height="80"></a>
+      <nav aria-label="Principal">
+        <a href="#evento">O evento</a>
+        <a href="#quem-conduz">Quem conduz</a>
+        <a class="btn-ghost" href="#inscricao">Quero participar ↗</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="kicker">Evento gratuito | Raio-X Docente</div>
+        <h1>Professor, você trabalha ou já trabalhou em <em>duas escolas?</em></h1>
+        <p class="lead">Entenda como funciona o limite de contribuição ao INSS e descubra se você pode ter valores pagos a mais para analisar.</p>
+        <p class="copy">Muitos professores possuem dois vínculos, dois contratos e dois descontos previdenciários todos os meses. O que nem todos sabem é que, quando as remunerações sujeitas ao INSS são somadas, existe um limite máximo de contribuição que precisa ser observado.</p>
+        <p class="copy">Em apenas 1 hora, o Dr. Salomão vai explicar de forma simples como essa regra funciona, quais situações merecem atenção e como identificar se os seus descontos podem ter ultrapassado o limite previdenciário.</p>
+      </div>
+
+      <aside class="form-card" id="inscricao" aria-labelledby="form-title">
+        <span class="badge">Vaga gratuita</span>
+        <h2 id="form-title">Entre para o grupo oficial.</h2>
+        <p class="sub">Receba o acesso, os avisos e todas as orientações do Raio-X Docente diretamente no WhatsApp.</p>
+        <form id="lead-form" novalidate>
+          <label class="field"><input type="text" name="nome" placeholder="Seu nome completo" autocomplete="name" required aria-label="Seu nome completo"></label>
+          <label class="field"><input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" inputmode="email" required aria-label="Seu melhor e-mail"></label>
+          <label class="field"><input type="tel" name="whatsapp" placeholder="Seu WhatsApp com DDD" autocomplete="tel" inputmode="tel" required aria-label="Seu WhatsApp com DDD"></label>
+          <button class="btn block" type="submit">Quero participar ↗</button>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+          <p class="form-note">Ao continuar, você será direcionado ao grupo oficial do evento no WhatsApp.</p>
+        </form>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 3. HEAD 1 — SOBRE O EVENTO ============ -->
+<section class="section about" id="evento">
+  <div class="wrap about-grid">
+    <div class="about-card reveal">
+      <img src="assets/logo-raio-x-docente.png" alt="Raio-X Docente" width="260" height="118" loading="lazy">
+      <span class="rule"></span>
+      <p>Uma conversa para professores que querem entender melhor o INSS, seus vínculos e os direitos que podem estar passando despercebidos.</p>
+    </div>
+    <div class="reveal">
+      <div class="kicker">Sobre o evento</div>
+      <h2>Conhecer seus descontos também é uma forma de <em>proteger o seu dinheiro.</em></h2>
+      <p class="text">Participe do <strong>Raio-X Docente</strong>, um encontro exclusivo e gratuito para entender como funciona a contribuição previdenciária de quem possui mais de um vínculo de trabalho. Durante o evento, Dr. Salomão vai mostrar como analisar os descontos, compreender o limite de contribuição ao INSS e identificar situações em que pode existir pagamento previdenciário acima do devido.</p>
+      <ul class="points">
+        <li><b>01</b><span>Feito para professores</span></li>
+        <li><b>02</b><span>Informação prática e objetiva</span></li>
+        <li><b>03</b><span>Em apenas 1 hora</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. HEAD 2 — CHAMADA PARA AÇÃO ============ -->
+<section class="invite" id="convite">
+  <div class="wrap reveal">
+    <div class="kicker center">Um convite importante para quem tem dois vínculos</div>
+    <h2>Não continue vendo dois descontos no contracheque sem entender se está contribuindo <em>da forma correta.</em></h2>
+    <p>Informação hoje pode evitar que você continue perdendo dinheiro sem perceber.</p>
+    <a class="btn" href="#inscricao" data-cta>Quero garantir minha vaga gratuita ↗</a>
+  </div>
+</section>
+
+<!-- ============ 5. HEAD FINAL — QUEM CONDUZ ============ -->
+<section class="section who" id="quem-conduz">
+  <div class="wrap who-grid">
+    <div class="portrait reveal">
+      <img src="assets/salomao.jpg" alt="Dr. Sinval Salomão, advogado" width="1000" height="1250" loading="lazy">
+    </div>
+    <div class="reveal">
+      <div class="kicker">Quem vai orientar essa conversa</div>
+      <h2>Por <em>Dr. Sinval Salomão.</em></h2>
+      <p>Sinval Salomão Alves de Medeiros é advogado, inscrito na OAB/RN nº 5.356, com mais de 20 anos de experiência profissional. Especialista em Direito Constitucional, Administrativo, Municipal e Previdenciário, atua na defesa e orientação de servidores públicos e no acompanhamento de questões que envolvem carreira, aposentadoria e direitos previdenciários.</p>
+      <p>Também possui ampla experiência na gestão pública, tendo exercido o cargo de prefeito de Florânia/RN entre 2009 e 2012. É presidente da Comissão de Direito Municipal da OAB/RN e autor do livro <strong>Da Urna ao Gabinete</strong>.</p>
+      <p>No <strong>Raio-X Docente</strong>, Dr. Salomão vai transformar um tema previdenciário que parece complexo em uma conversa objetiva, para que professores possam compreender melhor seus descontos e tomar decisões mais informadas sobre o próprio dinheiro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- fechamento -->
+<section class="final" id="participe">
+  <div class="wrap reveal">
+    <div class="kicker center">Raio-X Docente</div>
+    <h2>Professor, você sabe se os seus dois vínculos estão respeitando <em>o limite de contribuição ao INSS?</em></h2>
+    <p class="go">Participe gratuitamente e comece a entender a sua situação.</p>
+    <a class="btn" href="#inscricao" data-cta>Quero participar do Raio-X Docente ↗</a>
+    <p class="disclaimer">O evento possui caráter informativo. A existência de valores passíveis de restituição depende da análise individual das contribuições e da situação previdenciária de cada participante.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/logo-raio-x-docente.png" alt="Raio-X Docente" width="120" height="55" loading="lazy">
+    <p>Dr. Sinval Salomão · OAB/RN nº 5.356 · © 2026 Todos os direitos reservados</p>
+    <a class="totop" href="#inicio" aria-label="Voltar ao topo">↑</a>
+  </div>
+</footer>
+
+<script>
+  /* ====== CONFIGURAÇÃO — edite só aqui ====== */
+  const CONFIG = {
+    // Link do grupo oficial de WhatsApp (convite).
+    whatsappGroup: "https://chat.whatsapp.com/HOO63HEjQ6g1PKExEDsqdP",
+    // Opcional: endereço que recebe os dados do formulário (Make, Zapier, n8n, planilha...). Deixe "" se não usar.
+    webhook: ""
+  };
+
+  /* ====== formulário ====== */
+  const form = document.getElementById("lead-form");
+  const msg  = document.getElementById("form-msg");
+  const tel  = form.elements.whatsapp;
+
+  // máscara de telefone (DDD) 99 99999-9999
+  tel.addEventListener("input", () => {
+    let d = tel.value.replace(/\D/g, "").slice(0, 11);
+    if (d.length > 6)      d = d.replace(/^(\d{2})(\d{4,5})(\d{0,4}).*/, "($1) $2-$3");
+    else if (d.length > 2) d = d.replace(/^(\d{2})(\d{0,5})/, "($1) $2");
+    tel.value = d.replace(/-$/, "");
+  });
+
+  function fail(input, text){
+    form.querySelectorAll("input").forEach(i => i.removeAttribute("aria-invalid"));
+    if (input){ input.setAttribute("aria-invalid", "true"); input.focus(); }
+    msg.className = "form-msg"; msg.textContent = text;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nome  = form.elements.nome.value.trim();
+    const email = form.elements.email.value.trim();
+    const zap   = tel.value.replace(/\D/g, "");
+
+    if (nome.split(/\s+/).filter(Boolean).length < 2) return fail(form.elements.nome, "Informe seu nome completo.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))  return fail(form.elements.email, "Informe um e-mail válido.");
+    if (zap.length < 10)                                return fail(tel, "Informe o WhatsApp com DDD.");
+    fail(null, "");
+
+    const btn = form.querySelector("button");
+    btn.disabled = true; btn.textContent = "Enviando…";
+
+    if (CONFIG.webhook){
+      try{
+        await fetch(CONFIG.webhook, {
+          method: "POST", mode: "no-cors", keepalive: true,
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ nome, email, whatsapp: zap, origem: "lp-raio-x-docente", data: new Date().toISOString() })
+        });
+      }catch(_){ /* segue para o grupo mesmo se o envio falhar */ }
+    }
+
+    if (CONFIG.whatsappGroup.includes("COLE-AQUI")){
+      btn.disabled = false; btn.textContent = "Quero participar ↗";
+      msg.className = "form-msg ok";
+      msg.textContent = "Modo de teste: o link do grupo de WhatsApp ainda não foi configurado.";
+      return;
+    }
+    msg.className = "form-msg ok"; msg.textContent = "Tudo certo! Abrindo o grupo oficial…";
+    window.location.href = CONFIG.whatsappGroup;
+  });
+
+  /* ====== entrada suave das seções ====== */
+  const els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window){
+    const io = new IntersectionObserver((list) => {
+      list.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: .12 });
+    els.forEach(el => io.observe(el));
+  } else { els.forEach(el => el.classList.add("in")); }
+</script>
+</body>
+</html>
